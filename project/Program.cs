@@ -16,7 +16,7 @@
             // Signed integer types:
             /* sbyte                  // from -128               to 127;                      // 8-bit      // 1 byte
              * short                  // from -32,768            to 32,767;                   // 16-bit     // 2 bytes
-             * int                    // from -2,1 million       to 2,1 million;              // 32-bit     // 4 bytes
+             * int                    // from -2,1 billion       to 2,1 billion;              // 32-bit     // 4 bytes
              * long                   // from -9,2 quintillion   to 9,2 quintillion;          // 64-bit     // 8 bytes
             */
 
@@ -28,13 +28,14 @@
             */
 
             // Floating-point types:
-            /* float                  // from 6                    to 9;                      // 32-bit     // 4 bytes
-             * double                 // from 15                   to 16;                     // 64-bit     // 8 bytes
-             * decimal                // from 28                   to 29;                     // 128-bit    // 16 bytes
+            /* float                  // approximately 6-9 significant decimal digits         // 32-bit     // 4 bytes
+             * double                 // approximately 15-17 significant decimal digits       // 64-bit     // 8 bytes
+             * decimal                // approximately 28-29 significant decimal digits       // 128-bit    // 16 bytes
             */
 
             // Character type:
-            /* char                   // from sign                 to number                  // 16-bit     // 2 bytes
+            /* char                   // a single UTF-16 code unit                            // 16-bit     // 2 bytes
+             *                        // some Unicode characters require two code units.
              * sign, letter, digit, symbol
             */
 
@@ -43,7 +44,8 @@
             */
 
             // String type:
-            /* string                 // a sequence of characters;                            // 16-bit per character  // 2 bytes per character
+            /* string                 // a sequence of UTF-16 code units
+             *                        // each code unit is 16 bits (2 bytes)
             */
 
             // TOTAL:
@@ -59,15 +61,16 @@
              * Console.WriteLine($"Hello, {name}!");  - Interpolation of strings
              * 
              * The difference between them:
-             * Concatenation of strings is the process of combining two or more strings into one string.  (High byte consumption)
-             * Interpolation of strings is the process of inserting variable values into a string.        (Low byte consumption)
+             * Concatenation of strings is the process of combining two or more strings into one string.
+             * Interpolation of strings is the process of inserting expressions and their values into a string.
             */
 
             // TOTAL:
             /* Concatenation of strings, Interpolation of strings
             */
 
-            // Cycle of types:
+
+            // Types of loops:
 
 
             /* for =
@@ -89,6 +92,7 @@
 
 
             // Bytes:
+
 
             /* 1 byte = 8 bits
              * 2 bytes = 16 bits
@@ -118,10 +122,10 @@
              * 6 bits =  6/8 byte
              * 7 bits =  7/8 byte
              * 8 bits =  8/8 byte = 1 byte
-            /*
+            */
 
             // TOTAL:
-             * 1 bit, 2 bits, 3 bits, 4 bits, 5 bits, 6 bits, 7 bits, 8 bits
+            /* 1 bit, 2 bits, 3 bits, 4 bits, 5 bits, 6 bits, 7 bits, 8 bits
             */
 
 
@@ -139,7 +143,7 @@
              * 9 = 1001
              * 10 = 1010
              * 255 = 11111111 (8 1s)
-             * TIP: numbers are read from right to left, the last digit on the right is one, the digits that go to the left become twice as large.
+             * TIP: The rightmost digit represents 1. Each position to the left represents twice the value of the previous position.
              * 10000001 = 1 + 128 = 129 (the digit on the right is one, the digit on the left is 128)
             */
 
@@ -203,6 +207,7 @@
 
             // TOTAL:
             /* Black, Blue, DarkBlue, Cyan, DarkCyan, Gray, DarkGray, Green, DarkGreen, Magenta, DarkMagenta, Red, DarkRed, White, Yellow, DarkYellow
+             * Colors total: 16
             */
 
 
@@ -249,10 +254,13 @@
             // if, else if, else:
 
 
-            /* if       (condition) {code_if_condition_is_true;}
-             * else if  (condition) {code_if_condition_is_true;}
-             * else     (end)       {code_if_condition_is_false;}
-             * Rule: if - mandatory check, else if - always after if, else - always after else if
+            /* if       (condition) {code}
+             * else if  (condition) {code}
+             * else           {code;}
+             * Rules:
+             * if       - mandatory check
+             * else if  - optional additional check; can be used multiple times
+             * else     - optional final block; executes if no previous condition is true
             */
 
             // TOTAL:
@@ -261,6 +269,7 @@
 
 
             // switch, case, default:
+
 
             /* switch (expression) {
              * case value_1:
@@ -273,16 +282,50 @@
              *     code_if_expression_does_not_equal_any_value;
              *     break;
              * }
-             * Interesting fact: switch is under the hood if, else if, else.
+             * Interesting fact: switch is an alternative to a chain of if-else statements.
+            */
+
+
+            // TOTAL:
+            /* switch, case, default
+            */
+
+
+            // Null-related operators:
+
+            /* ?.  - Null-conditional member access
+             * ?[] - Null-conditional element access
+             * ??  - Null-coalescing operator
+             * !   - Null-forgiving operator
+             */
+
+            // Examples:
+
+            /* string? name = null;
+             * Console.WriteLine(name?.Length);  // Prints an empty line if name is null.
+             *
+             * int[]? numbers = null;
+             * Console.WriteLine(numbers?[0]);   // Prints an empty line if numbers is null.
+             *
+             * string? input = null;
+             * string output = input ?? "Default value"; // Uses the default value if input is null.
+             *
+             * string? nullableString = null!;
+             * Console.WriteLine(nullableString.Length); // Can throw NullReferenceException.
+             *
+             * string userName = Console.ReadLine()!; // Suppresses the warning, but does not guarantee a non-null result.
+             */
+
+            // TOTAL:
+            /* ?. , ?[] , ?? , !
             */
 
 
             // Useful tips:
 
 
-            /* Commenting out selected code:
+            /* Commenting out code:
              * 
-             * Ctrl + Shift + / - Commenting out selected code with a multi-line comment.
              * // - Single-line comment
              * /* - Multi-line comment
              * 
@@ -306,7 +349,7 @@
             // Знаковые целочисленные типы:
             /* sbyte                  // от -128                 до 127;                     // 8-бит     // 1 байт
              * short                  // от -32,768              до 32,767;                  // 16-бит    // 2 байта
-             * int                    // от -2,1 миллиона        до 2,1 миллиона;            // 32-бит    // 4 байта
+             * int                    // от -2,1 миллиарда       до 2,1 миллиарда;            // 32-бит    // 4 байта
              * long                   // от -9,2 квинтильона     до 9,2 квинтильона;         // 64-бит    // 8 байт
             */
 
@@ -318,13 +361,14 @@
             */
 
             // Типы с плавающей запятой:
-            /* float                  // от 6                    до 9;                        // 32-бит    // 4 байта
-             * double                 // от 15                   до 16;                       // 64-бит    // 8 байт
-             * decimal                // от 28                   до 29;                       // 128-бит   // 16 байт
+            /* float                  // примерно 6-9 значащих десятичных цифр                // 32-бит    // 4 байта
+             * double                 // примерно 15-17 значащих десятичных цифр              // 64-бит    // 8 байт
+             * decimal                // примерно 28-29 значащих десятичных цифр              // 128-бит   // 16 байт
             */
 
             // Символьный тип:
-            /* char                   // от знаков               до цифр;                     // 16-бит    // 2 байта
+            /* char                   // один кодовый элемент UTF-16                          // 16-бит    // 2 байта
+             *                        // некоторые символы Unicode занимают два кодовых элемента.
              * знак, буква, цифра, символ
             */
 
@@ -333,7 +377,8 @@
             */
 
             // Строковый тип:
-            /* string                 // последовательность символов;                        // 16-бит на символ  // 2 байта на символ
+            /* string                 // последовательность кодовых элементов UTF-16
+             *                        // каждый кодовый элемент занимает 16 бит (2 байта)
             */
 
             // ИТОГО:
@@ -347,20 +392,20 @@
              * Console.WriteLine($"Hello, {name}!");  - Интерполяция строк
              * 
              * Разница между ними:
-             * Конктаенация строк - это процесс объединения двух или более строк в одну строку.  (Высокое потребление байтов)
-             * Интерполяция строк - это процесс вставки значений переменных в строку.            (Низкое потребление байтов)
-            */
+             * Конкатенация строк — это процесс объединения двух или более строк в одну строку.
+             * Интерполяция строк — это процесс вставки выражений и их значений в строку.
+             */
 
             // ИТОГО:
             /* Конкатенация строк, Интерполяция строк
             */
 
 
-            // Цикл типов:
+            // Типы циклов:
 
 
             /* for =
-             * for (int i = 0; i < 5; i++) {Console
+             * for (int i = 0; i < 5; i++) {Console.WriteLine(i);}
              * 
              * foreach =
              * string[] fruits = { "Яблоко", "Банан", "Апельсин" }; foreach (string fruit in fruits) {Console.WriteLine(fruit);}
@@ -429,7 +474,7 @@
              * 9 = 1001
              * 10 = 1010
              * 255 = 11111111 (8 единиц)
-             * СОВЕТ: цифры читаются справо налево, последняя цифра справа - это единица, цифры, которые идут левее становятся вдвое больше.
+             * СОВЕТ: Крайняя правая цифра соответствует 1. Каждый следующий разряд слева имеет вдвое большее значение, чем предыдущий.
              * 10000001 = 1 + 128 = 129 (цифра справа это единица, цифра слева - 128)
             */
 
@@ -483,6 +528,7 @@
              *
              * Yellow
              * DarkYellow
+             * 
              */
 
             // Пример:
@@ -493,12 +539,14 @@
 
             // ИТОГО:
             /* Black, Blue, DarkBlue, Cyan, DarkCyan, Gray, DarkGray, Green, DarkGreen, Magenta, DarkMagenta, Red, DarkRed, White, Yellow, DarkYellow
+             * Суммарно цветов: 16
             */
 
 
             // Логические операторы:
 
-            /* && - Логическое И   (Дабл амперсанд)
+
+            /* && - Логическое И   (Двойной амперсанд)
              * || - Логическое ИЛИ (Дабл пайп)
              * ! - Логическое  НЕ  (Восклицательный знак)
             */
@@ -538,10 +586,13 @@
             // if, else if, else:
 
 
-            /* if       (условие) {код_если_условие_истинно;}
-             * else if  (условие) {код_если_условие_истинно;}
-             * else     (конец)   {код_если_условие_ложно;}
-             * Правило: if - обязательная проверка, else if - всегда после if, else - всегда после else if
+            /* if       (условие) {код}
+             * else if  (условие) {код}
+             * else           {код}
+             * Правила:
+             * if       - обязательная проверка.
+             * else if  - необязательная дополнительная проверка; можно использовать несколько раз.
+             * else     - необязательный последний блок; выполняется, если предыдущие условия ложны.
             */
 
             // ИТОГО:
@@ -550,6 +601,7 @@
 
 
             // switch, case, default:
+
 
             /* switch (выражение) {
              * case значение_1:
@@ -562,7 +614,7 @@
              *     код_если_выражение_неравно_ни_одному_значению;
              *     break;
              * }
-             * Интересный факт: switch - под капотом if, else if, else.
+             * Интересный факт: switch является альтернативой цепочке условий if-else.
             */
 
             // ИТОГО:
@@ -570,12 +622,41 @@
             */
 
 
+            // Операторы, связанные с null:
+
+            /* ?.  - Null-условный доступ к члену объекта.
+             * ?[] - Null-условный доступ к элементу.
+             * ??  - Оператор объединения с null.
+             * !   - Оператор подавления предупреждений о null.
+             */
+
+            // Примеры:
+
+            /* string? name = null;
+             * Console.WriteLine(name?.Length);  // Выведет пустую строку, если name равен null.
+             *
+             * int[]? numbers = null;
+             * Console.WriteLine(numbers?[0]);   // Выведет пустую строку, если numbers равен null.
+             *
+             * string? input = null;
+             * string output = input ?? "Default value"; // Использует значение по умолчанию, если input равен null.
+             *
+             * string? nullableString = null!;
+             * Console.WriteLine(nullableString.Length); // Может вызвать NullReferenceException.
+             *
+             * string userName = Console.ReadLine()!; // Подавляет предупреждение, но не гарантирует получение строки.
+             */
+
+            // ИТОГО:
+            /* ?. , ?[] , ?? , !
+            */
+
+
             // Полезные советы:
 
 
-            /* Комментирование выделенного кода:
+            /* Комментирование кода:
              * 
-             * Ctrl + Shift + / - Комментирование выделенного кода многострочным комментарием
              * // - Однострочный комментарий
              * /* - Многострочный комментарий
              * 
@@ -586,7 +667,7 @@
              * 
              * Гибкость кода:
              * 
-             * TryParse() - более гибкий чем Parse(), так как не выбрасывает исключение при ошибке парсинга.
+             * TryParse() - более гибкий, чем Parse(), так как не выбрасывает исключение при ошибке парсинга.
              * 
             */
 
