@@ -90,6 +90,11 @@
             /* for, foreach, while, do while
             */
 
+            // TIPS:
+
+            /* How loops works:
+             * while, do while, for - based on a condition, foreach - based on a collection (array and list)
+            */
 
             // Bytes:
 
@@ -419,6 +424,12 @@
 
             // ИТОГО:
             /* for, foreach, while, do while
+            */
+
+            // СОВЕТЫ:
+
+            /* Как работают циклы:
+             * while, do while, for - завязаны на условии, foreach - на коллекции (массив и список)
             */
 
 
